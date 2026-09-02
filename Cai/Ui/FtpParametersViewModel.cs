@@ -6,8 +6,8 @@ namespace Cai.Ui;
 
 public sealed partial class FtpParametersViewModel : ViewModelBase
 {
-    public FtpParametersViewModel(ISafeExecuteWrapper safeExecuteWrapper)
-        : base(safeExecuteWrapper) { }
+    public FtpParametersViewModel(ViewModelServices services)
+        : base(services) { }
 
     [ObservableProperty]
     private string _name = string.Empty;

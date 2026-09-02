@@ -2,6 +2,7 @@
 using Cai.Models;
 using Cai.Ui;
 using Gaia.Services;
+using Inanna.Models;
 using Inanna.Services;
 using IServiceProvider = Gaia.Services.IServiceProvider;
 
@@ -36,7 +37,7 @@ public sealed class CaiViewModelFactory : ICaiViewModelFactory
             _serviceProvider.GetService<IStorageService>(),
             _serviceProvider.GetService<IFileSystemUiCache>(),
             _serviceProvider.GetService<IFileSystemUiService>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 
@@ -54,7 +55,7 @@ public sealed class CaiViewModelFactory : ICaiViewModelFactory
             _serviceProvider.GetService<IFileSystemUiService>(),
             _serviceProvider.GetService<IClipboardService>(),
             ftpParameters,
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 
@@ -65,13 +66,13 @@ public sealed class CaiViewModelFactory : ICaiViewModelFactory
             copyCommand,
             _serviceProvider.GetService<IFileSystemUiService>(),
             _serviceProvider.GetService<IClipboardService>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 
     public FtpParametersViewModel CreateFtpParameters()
     {
-        return new(_serviceProvider.GetService<ISafeExecuteWrapper>());
+        return new(_serviceProvider.GetService<ViewModelServices>());
     }
 
     public FilesPanelHeaderViewModel CreateFilesPanelHeader()
@@ -82,7 +83,7 @@ public sealed class CaiViewModelFactory : ICaiViewModelFactory
             _serviceProvider.GetService<IStringFormater>(),
             this,
             _serviceProvider.GetService<IFileSystemUiService>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 

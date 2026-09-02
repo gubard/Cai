@@ -2,10 +2,10 @@
 using Avalonia.Media;
 using Aya.Contract.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
+using FluentIcons.Common;
 using Gaia.Helpers;
 using Gaia.Models;
 using Gaia.Services;
-using IconPacks.Avalonia.MaterialDesign;
 using IServiceProvider = Gaia.Services.IServiceProvider;
 
 namespace Cai.Models;
@@ -21,7 +21,7 @@ public sealed partial class FileNotify : ObservableObject, IStaticServiceFactory
     {
         Path = drive.RootDirectory.FullName;
         Name = drive.Name;
-        Icon = PackIconMaterialDesignKind.Folder;
+        Icon = Symbol.Folder;
         Id = Guid.NewGuid();
         IsFrozen = true;
     }
@@ -35,7 +35,7 @@ public sealed partial class FileNotify : ObservableObject, IStaticServiceFactory
     public partial FileType Type { get; set; }
 
     [ObservableProperty]
-    public partial PackIconMaterialDesignKind Icon { get; set; }
+    public partial Symbol Icon { get; set; }
 
     [ObservableProperty]
     public partial Color Color { get; set; }
@@ -63,14 +63,14 @@ public sealed partial class FileNotify : ObservableObject, IStaticServiceFactory
 
 public abstract class File
 {
-    protected File(string name, PackIconMaterialDesignKind icon)
+    protected File(string name, Symbol icon)
     {
         Name = name;
         Icon = icon;
     }
 
     public string Name { get; }
-    public PackIconMaterialDesignKind Icon { get; }
+    public Symbol Icon { get; }
 
     public abstract ConfiguredValueTaskAwaitable<IEnumerable<FileData>> GetFileDataAsync(
         CancellationToken ct
@@ -79,7 +79,7 @@ public abstract class File
 
 public sealed class LocalFile : File
 {
-    public LocalFile(string name, PackIconMaterialDesignKind icon, FileSystemInfo item)
+    public LocalFile(string name, Symbol icon, FileSystemInfo item)
         : base(name, icon)
     {
         Item = item;
@@ -88,9 +88,7 @@ public sealed class LocalFile : File
     public LocalFile(FileSystemInfo item)
         : base(
             item.Name,
-            item.Attributes.HasFlag(FileAttributes.Directory)
-                ? PackIconMaterialDesignKind.Folder
-                : PackIconMaterialDesignKind.InsertDriveFile
+            item.Attributes.HasFlag(FileAttributes.Directory) ? Symbol.Folder : Symbol.HardDrive
         )
     {
         Item = item;
@@ -131,12 +129,7 @@ public sealed class FtpFile : File
 {
     private readonly IFtpClientService _ftpClient;
 
-    public FtpFile(
-        string name,
-        PackIconMaterialDesignKind icon,
-        FtpItem item,
-        IFtpClientService ftpClient
-    )
+    public FtpFile(string name, Symbol icon, FtpItem item, IFtpClientService ftpClient)
         : base(name, icon)
     {
         Item = item;
@@ -146,9 +139,7 @@ public sealed class FtpFile : File
     public FtpFile(FtpItem item, IFtpClientService ftpClient)
         : base(
             Path.GetFileName(item.Path),
-            item.Type == FtpItemType.Directory
-                ? PackIconMaterialDesignKind.Folder
-                : PackIconMaterialDesignKind.InsertDriveFile
+            item.Type == FtpItemType.Directory ? Symbol.Folder : Symbol.HardDrive
         )
     {
         Item = item;

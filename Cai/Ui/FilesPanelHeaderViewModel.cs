@@ -1,9 +1,9 @@
 ﻿using Aya.Contract.Models;
 using Cai.Services;
 using CommunityToolkit.Mvvm.Input;
+using FluentIcons.Common;
 using Gaia.Helpers;
 using Gaia.Services;
-using IconPacks.Avalonia.MaterialDesign;
 using Inanna.Helpers;
 using Inanna.Models;
 using Inanna.Services;
@@ -18,9 +18,9 @@ public sealed partial class FilesPanelHeaderViewModel : ViewModelBase
         IStringFormater stringFormater,
         ICaiViewModelFactory factory,
         IFileSystemUiService fileSystemUiService,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         _dialogService = dialogService;
         _appResourceService = appResourceService;
@@ -58,13 +58,10 @@ public sealed partial class FilesPanelHeaderViewModel : ViewModelBase
                 var buttons = new[] { createFtpButton, _dialogService.CancelButton };
 
                 return _dialogService.ShowMessageBoxAsync(
-                    new(
-                        _stringFormater.Format(creatingNewItem, "FTP").DispatchToDialogHeader(),
-                        viewModel,
-                        SafeExecuteWrapper,
-                        buttons
-                    ),
-                    ct
+                    _stringFormater.Format(creatingNewItem, "FTP").DispatchToDialogHeader(),
+                    viewModel,
+                    ct,
+                    buttons
                 );
             },
             ct
@@ -111,7 +108,7 @@ public sealed partial class FilesPanelHeaderViewModel : ViewModelBase
                         Password = viewModel.Password,
                         Id = Guid.NewGuid(),
                         Path = path,
-                        Icon = nameof(PackIconMaterialDesignKind.Cloud),
+                        Icon = nameof(Symbol.Cloud),
                     },
                 ],
             },

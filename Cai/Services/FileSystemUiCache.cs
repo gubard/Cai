@@ -6,9 +6,9 @@ using Aya.Contract.Models;
 using Aya.Contract.Services;
 using Cai.Helpers;
 using Cai.Models;
+using FluentIcons.Common;
 using Gaia.Helpers;
 using Gaia.Services;
-using IconPacks.Avalonia.MaterialDesign;
 using Inanna.Helpers;
 using Inanna.Services;
 using File = Aya.Contract.Models.File;
@@ -55,7 +55,7 @@ public sealed class FileSystemMemoryCache
     {
         Dispatcher.UIThread.InvokeAsync(() =>
             _roots.UpdateOrder(
-                DriveHelper.Drives.ToArray().Concat(source.Files.Select(Update)).ToArray()
+                DriveHelper.Drives.Concat(source.Files.SelectAsSpan(Update)).ToArray()
             )
         );
     }
@@ -74,7 +74,7 @@ public sealed class FileSystemMemoryCache
     {
         Dispatcher.UIThread.InvokeAsync(() =>
         {
-            _roots.AddRange(source.CreateFiles.Select(Update).ToArray());
+            _roots.AddRange(source.CreateFiles.SelectAsSpan(Update).ToArray());
             _roots.RemoveAll(_roots.Where(x => source.DeleteIds.Contains(x.Id)));
         });
     }
@@ -89,10 +89,7 @@ public sealed class FileSystemMemoryCache
         item.Login = file.Login;
         item.Password = file.Password;
         item.Color = Color.TryParse(file.Color, out var color) ? color : Colors.Transparent;
-
-        item.Icon = Enum.TryParse<PackIconMaterialDesignKind>(file.Icon, out var icon)
-            ? icon
-            : PackIconMaterialDesignKind.Folder;
+        item.Icon = Enum.TryParse<Symbol>(file.Icon, out var icon) ? icon : Symbol.Folder;
 
         return item;
     }

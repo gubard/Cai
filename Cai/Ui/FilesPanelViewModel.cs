@@ -20,9 +20,9 @@ public sealed partial class FilesPanelViewModel : ViewModelBase, IHeader, IInit
         IStorageService storageService,
         IFileSystemUiCache uiCache,
         IFileSystemUiService fileSystemUiService,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         _factory = factory;
         _fileSystemUiService = fileSystemUiService;

@@ -7,9 +7,9 @@ using Cai.Models;
 using Cai.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using FluentIcons.Common;
 using Gaia.Helpers;
 using Gaia.Models;
-using IconPacks.Avalonia.MaterialDesign;
 using Inanna.Models;
 using Inanna.Services;
 
@@ -22,9 +22,9 @@ public sealed partial class FileSystemViewModel : ViewModelBase, IFilesView
         ICommand copyCommand,
         IFileSystemUiService fileSystemUiService,
         IClipboardService clipboardService,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         _directory = directory;
         CopyCommand = copyCommand;
@@ -144,7 +144,7 @@ public sealed partial class FileSystemViewModel : ViewModelBase, IFilesView
                                 Id = Guid.NewGuid(),
                                 Path = Directory.FullName,
                                 Type = FileType.Local,
-                                Icon = nameof(PackIconMaterialDesignKind.Folder),
+                                Icon = nameof(Symbol.Folder),
                             },
                         ],
                     },
@@ -199,7 +199,7 @@ public sealed partial class FileSystemViewModel : ViewModelBase, IFilesView
 
         if (Directory.Parent != null)
         {
-            _files.Add(new("..", PackIconMaterialDesignKind.Undo, Directory.Parent));
+            _files.Add(new("..", Symbol.ArrowUndo, Directory.Parent));
         }
 
         var directories = Directory

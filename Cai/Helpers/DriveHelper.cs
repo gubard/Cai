@@ -1,7 +1,7 @@
 ﻿using Cai.Models;
+using FluentIcons.Common;
 using Gaia.Helpers;
 using Gaia.Models;
-using IconPacks.Avalonia.MaterialDesign;
 
 namespace Cai.Helpers;
 
@@ -23,7 +23,7 @@ public static class DriveHelper
                         Name = Path.GetDirectoryName(path).ThrowIfNull(),
                         Path = path,
                         IsFrozen = true,
-                        Icon = PackIconMaterialDesignKind.Folder,
+                        Icon = Symbol.Folder,
                     },
                 };
 
@@ -36,20 +36,20 @@ public static class DriveHelper
                         Name = "/",
                         Path = "/",
                         IsFrozen = true,
-                        Icon = PackIconMaterialDesignKind.Folder,
+                        Icon = Symbol.Folder,
                     },
                     new("70C36E25-7F0B-4686-B0F0-4E91933D1CC6".ToGuid())
                     {
                         Name = Environment.UserName,
                         Path = $"/home/{Environment.UserName}",
                         IsFrozen = true,
-                        Icon = PackIconMaterialDesignKind.Folder,
+                        Icon = Symbol.Folder,
                     },
                 };
 
                 break;
             default:
-                Drives = DriveInfo.GetDrives().Select(x => new FileNotify(x)).ToArray();
+                Drives = DriveInfo.GetDrives().SelectAsSpan(x => new FileNotify(x)).ToArray();
 
                 break;
         }

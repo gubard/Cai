@@ -7,9 +7,9 @@ using Cai.Models;
 using Cai.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using FluentIcons.Common;
 using Gaia.Models;
 using Gaia.Services;
-using IconPacks.Avalonia.MaterialDesign;
 using Inanna.Models;
 using Inanna.Services;
 
@@ -24,9 +24,9 @@ public sealed partial class FtpFilesViewModel : ViewModelBase, IFilesView
         IFileSystemUiService fileSystemUiService,
         IClipboardService clipboardService,
         FtpParameters ftpParameters,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         _files = [];
         _selectedFiles = [];
@@ -127,7 +127,7 @@ public sealed partial class FtpFilesViewModel : ViewModelBase, IFilesView
                                 Host = _ftpParameters.Host,
                                 Login = _ftpParameters.Login,
                                 Password = _ftpParameters.Password,
-                                Icon = nameof(PackIconMaterialDesignKind.Cloud),
+                                Icon = nameof(Symbol.Cloud),
                             },
                         ],
                     },
@@ -201,12 +201,7 @@ public sealed partial class FtpFilesViewModel : ViewModelBase, IFilesView
             if (isExists)
             {
                 _files.Add(
-                    new(
-                        "..",
-                        PackIconMaterialDesignKind.Undo,
-                        await _ftpClient.GetItemAsync(path, ct),
-                        _ftpClient
-                    )
+                    new("..", Symbol.ArrowUndo, await _ftpClient.GetItemAsync(path, ct), _ftpClient)
                 );
             }
         }
