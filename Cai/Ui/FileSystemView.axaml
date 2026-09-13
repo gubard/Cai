@@ -3,25 +3,26 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ui="clr-namespace:Cai.Ui"
-             xmlns:ip="https://github.com/MahApps/IconPacks.Avalonia"
              xmlns:h="clr-namespace:Inanna.Helpers;assembly=Inanna"
-             xmlns:s="clr-namespace:Inanna.Services;assembly=Inanna"
+             xmlns:ic="clr-namespace:Inanna.Converters;assembly=Inanna"
+             xmlns:ip="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
+             xmlns:а="clr-namespace:FluentIcons.Avalonia.Fluent;assembly=FluentIcons.Avalonia.Fluent"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Cai.Ui.FileSystemView"
              x:DataType="ui:FileSystemViewModel">
     <Grid RowDefinitions="Auto,Auto,*">
         <StackPanel Classes="horizontal"
-                    IsEnabled="{Binding SelectedFiles.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+                    IsEnabled="{Binding SelectedFiles.Count, Converter={x:Static ic:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
             <Button Command="{Binding CopyCommand}"
                     CommandParameter="{Binding SelectedFiles}"
-                    Content="{ip:MaterialDesign FileCopy}" />
+                    Content="{ip:SymbolIcon Copy}" />
             <Button Command="{Binding DeleteCommand}"
-                    Content="{ip:MaterialDesign Delete}" />
+                    Content="{ip:SymbolIcon Delete}" />
         </StackPanel>
 
         <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
             <TextBlock Classes="align-left-center" Text="{Binding Directory.FullName}" />
-            <Button Grid.Column="1" Command="{Binding SaveDirectoryCommand}" Content="{ip:MaterialDesign Favorite}" />
+            <Button Grid.Column="1" Command="{Binding SaveDirectoryCommand}" Content="{ip:SymbolIcon ThumbLike}" />
         </Grid>
 
         <ScrollViewer Grid.Row="2" Classes="vertical-scroll">
@@ -41,7 +42,7 @@
                             </Border.ContextFlyout>
 
                             <StackPanel Classes="horizontal">
-                                <ip:PackIconMaterialDesign Kind="{Binding Icon}" />
+                                <а:SymbolIcon Symbol="{Binding Icon}" />
                                 <TextBlock Text="{Binding Name}" />
                             </StackPanel>
                         </Border>

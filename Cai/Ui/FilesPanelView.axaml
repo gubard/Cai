@@ -3,8 +3,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ui="clr-namespace:Cai.Ui"
-             xmlns:ip="https://github.com/MahApps/IconPacks.Avalonia"
              xmlns:m="clr-namespace:Cai.Models"
+             xmlns:ip="clr-namespace:FluentIcons.Avalonia.Fluent;assembly=FluentIcons.Avalonia.Fluent"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Cai.Ui.FilesPanelView"
              x:DataType="ui:FilesPanelViewModel">
@@ -16,14 +16,14 @@
                         Command="{Binding $parent[ui:FilesPanelView].ViewModel.OpenFirstRootDirectoryCommand}"
                         CommandParameter="{Binding}">
                         <StackPanel Classes="horizontal">
-                            <ip:PackIconMaterialDesign Kind="{Binding Icon}" />
+                            <ip:SymbolIcon Symbol="{Binding Icon}" />
                             <TextBlock Classes="align-center" Text="{Binding Name}" />
 
                             <Button Classes="mini"
                                     IsVisible="{Binding !IsFrozen}"
                                     Command="{Binding $parent[ui:FilesPanelView].ViewModel.DeleteRootDirectoryCommand}"
                                     CommandParameter="{Binding}">
-                                <ip:PackIconMaterialDesign Classes="small" Kind="Delete" />
+                                <ip:SymbolIcon Classes="small" Symbol="Delete" />
                             </Button>
                         </StackPanel>
                     </Button>
@@ -38,14 +38,14 @@
                         Command="{Binding $parent[ui:FilesPanelView].ViewModel.OpenSecondRootDirectoryCommand}"
                         CommandParameter="{Binding}">
                         <StackPanel Classes="horizontal">
-                            <ip:PackIconMaterialDesign Kind="{Binding Icon}" />
+                            <ip:SymbolIcon Symbol="{Binding Icon}" />
                             <TextBlock Classes="align-center" Text="{Binding Name}" />
 
                             <Button Classes="mini"
                                     IsVisible="{Binding !IsFrozen}"
                                     Command="{Binding $parent[ui:FilesPanelView].ViewModel.DeleteRootDirectoryCommand}"
                                     CommandParameter="{Binding}">
-                                <ip:PackIconMaterialDesign Classes="small" Kind="Delete" />
+                                <ip:SymbolIcon Classes="small" Symbol="Delete" />
                             </Button>
                         </StackPanel>
                     </Button>
