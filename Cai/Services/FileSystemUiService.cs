@@ -1,5 +1,6 @@
 ﻿using Aya.Contract.Models;
 using Aya.Contract.Services;
+using Gaia.Models;
 using Gaia.Services;
 using Inanna.Services;
 
@@ -36,12 +37,18 @@ public sealed class FileSystemUiService(
     ),
         IFileSystemUiService
 {
-    protected override async ValueTask<IValidationErrors> RefreshServiceCore(CancellationToken ct)
+    protected override async ValueTask<Result> RefreshServiceCore(CancellationToken ct)
     {
         var request = new AyaGetRequest { IsGetFiles = true };
-        var response = await DbService.GetAsync(request, ct);
+        var result = await DbService.GetAsync(request, ct);
+
+        if (!result.TryGet(out var response, out var error))
+        {
+            return error;
+        }
+
         await UiCache.UpdateAsync(response, ct);
 
-        return response;
+        return Result.Ok;
     }
 }

@@ -132,24 +132,26 @@ public sealed partial class FileSystemViewModel : ViewModelBase, IFilesView
     {
         await WrapCommandAsync(
             () =>
-                _fileSystemUiService.PostAsync(
-                    Guid.NewGuid(),
-                    new()
-                    {
-                        CreateFiles =
-                        [
-                            new()
-                            {
-                                Name = Directory.Name,
-                                Id = Guid.NewGuid(),
-                                Path = Directory.FullName,
-                                Type = FileType.Local,
-                                Icon = nameof(Symbol.Folder),
-                            },
-                        ],
-                    },
-                    ct
-                ),
+                _fileSystemUiService
+                    .PostAsync(
+                        Guid.NewGuid(),
+                        new()
+                        {
+                            CreateFiles =
+                            [
+                                new()
+                                {
+                                    Name = Directory.Name,
+                                    Id = Guid.NewGuid(),
+                                    Path = Directory.FullName,
+                                    Type = FileType.Local,
+                                    Icon = nameof(Symbol.Folder),
+                                },
+                            ],
+                        },
+                        ct
+                    )
+                    .ToResultAsync(),
             ct
         );
     }
@@ -204,10 +206,16 @@ public sealed partial class FileSystemViewModel : ViewModelBase, IFilesView
 
         var directories = Directory
             .GetDirectories()
-            .OrderBy(x => x.Name)
+            .OrderBy(x => x.Name, StringComparer.Ordinal)
             .Select(x => new LocalFile(x));
 
         _files.AddRange(directories);
-        _files.AddRange(Directory.GetFiles().OrderBy(x => x.Name).Select(x => new LocalFile(x)));
+
+        _files.AddRange(
+            Directory
+                .GetFiles()
+                .OrderBy(x => x.Name, StringComparer.Ordinal)
+                .Select(x => new LocalFile(x))
+        );
     }
 }

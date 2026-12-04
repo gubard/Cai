@@ -3,6 +3,7 @@ using Cai.Services;
 using CommunityToolkit.Mvvm.Input;
 using FluentIcons.Common;
 using Gaia.Helpers;
+using Gaia.Models;
 using Gaia.Services;
 using Inanna.Helpers;
 using Inanna.Models;
@@ -74,7 +75,7 @@ public sealed partial class FilesPanelHeaderViewModel : ViewModelBase
         await WrapCommandAsync(() => CreateFtpCore(viewModel, ct).ConfigureAwait(false), ct);
     }
 
-    private async ValueTask<AyaPostResponse> CreateFtpCore(
+    private async ValueTask<Result> CreateFtpCore(
         FtpParametersViewModel viewModel,
         CancellationToken ct
     )
@@ -117,6 +118,6 @@ public sealed partial class FilesPanelHeaderViewModel : ViewModelBase
 
         await _dialogService.CloseMessageBoxAsync(ct);
 
-        return response;
+        return response.ToResult();
     }
 }

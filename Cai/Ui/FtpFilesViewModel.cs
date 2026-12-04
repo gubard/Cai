@@ -8,6 +8,7 @@ using Cai.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FluentIcons.Common;
+using Gaia.Helpers;
 using Gaia.Models;
 using Gaia.Services;
 using Inanna.Models;
@@ -112,27 +113,29 @@ public sealed partial class FtpFilesViewModel : ViewModelBase, IFilesView
     {
         await WrapCommandAsync(
             () =>
-                _fileSystemUiService.PostAsync(
-                    Guid.NewGuid(),
-                    new()
-                    {
-                        CreateFiles =
-                        [
-                            new()
-                            {
-                                Name = Path.GetFileName(Directory.Item.Path),
-                                Id = Guid.NewGuid(),
-                                Path = Directory.Item.Path,
-                                Type = FileType.Ftp,
-                                Host = _ftpParameters.Host,
-                                Login = _ftpParameters.Login,
-                                Password = _ftpParameters.Password,
-                                Icon = nameof(Symbol.Cloud),
-                            },
-                        ],
-                    },
-                    ct
-                ),
+                _fileSystemUiService
+                    .PostAsync(
+                        Guid.NewGuid(),
+                        new()
+                        {
+                            CreateFiles =
+                            [
+                                new()
+                                {
+                                    Name = Path.GetFileName(Directory.Item.Path),
+                                    Id = Guid.NewGuid(),
+                                    Path = Directory.Item.Path,
+                                    Type = FileType.Ftp,
+                                    Host = _ftpParameters.Host,
+                                    Login = _ftpParameters.Login,
+                                    Password = _ftpParameters.Password,
+                                    Icon = nameof(Symbol.Cloud),
+                                },
+                            ],
+                        },
+                        ct
+                    )
+                    .ToResultAsync(),
             ct
         );
     }
@@ -210,12 +213,12 @@ public sealed partial class FtpFilesViewModel : ViewModelBase, IFilesView
 
         var directories = items
             .Where(x => x.Type == FtpItemType.Directory)
-            .OrderBy(x => Path.GetFileName(x.Path))
+            .OrderBy(x => Path.GetFileName(x.Path), StringComparer.Ordinal)
             .Select(x => new FtpFile(x, _ftpClient));
 
         var files = items
             .Where(x => x.Type == FtpItemType.File)
-            .OrderBy(x => Path.GetFileName(x.Path))
+            .OrderBy(x => Path.GetFileName(x.Path), StringComparer.Ordinal)
             .Select(x => new FtpFile(x, _ftpClient));
 
         _files.AddRange(directories);

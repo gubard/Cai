@@ -47,7 +47,7 @@ public sealed partial class FilesPanelViewModel : ViewModelBase, IHeader, IInit
     public ConfiguredValueTaskAwaitable InitAsync(CancellationToken ct)
     {
         return WrapCommandAsync(
-            () => _fileSystemUiService.GetAsync(new() { IsGetFiles = true }, ct),
+            () => _fileSystemUiService.GetAsync(new() { IsGetFiles = true }, ct).ToResultAsync(),
             ct
         );
     }
@@ -105,7 +105,9 @@ public sealed partial class FilesPanelViewModel : ViewModelBase, IHeader, IInit
     {
         await WrapCommandAsync(
             () =>
-                _fileSystemUiService.PostAsync(Guid.NewGuid(), new() { DeleteIds = [file.Id] }, ct),
+                _fileSystemUiService
+                    .PostAsync(Guid.NewGuid(), new() { DeleteIds = [file.Id] }, ct)
+                    .ToResultAsync(),
             ct
         );
     }
