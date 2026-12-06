@@ -40,7 +40,7 @@ public sealed class FileSystemUiService(
     protected override async ValueTask<Result> RefreshServiceCore(CancellationToken ct)
     {
         var request = new AyaGetRequest { IsGetFiles = true };
-        var result = await DbService.GetAsync(request, ct);
+        var result = await GetAsync(request, ct);
 
         if (!result.TryGet(out var response, out var error))
         {
