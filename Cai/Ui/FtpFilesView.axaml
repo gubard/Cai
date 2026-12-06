@@ -26,7 +26,7 @@
                 <TextBlock Text="{Binding Directory.Item.Path}" />
             </StackPanel>
 
-            <Button Grid.Column="1" Command="{Binding SaveDirectoryCommand}" Content="{ip:SymbolIcon ThumbLike}" />
+            <Button Grid.Column="1" Command="{Binding SaveDirectoryCommand}" Content="{ip:SymbolIcon Star}" />
         </Grid>
 
 

@@ -22,7 +22,7 @@
 
         <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
             <TextBlock Classes="align-left-center" Text="{Binding Directory.FullName}" />
-            <Button Grid.Column="1" Command="{Binding SaveDirectoryCommand}" Content="{ip:SymbolIcon ThumbLike}" />
+            <Button Grid.Column="1" Command="{Binding SaveDirectoryCommand}" Content="{ip:SymbolIcon Star}" />
         </Grid>
 
         <ScrollViewer Grid.Row="2" Classes="vertical-scroll">
