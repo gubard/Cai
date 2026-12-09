@@ -1,57 +1,77 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:ui="clr-namespace:Cai.Ui"
-             xmlns:h="clr-namespace:Inanna.Helpers;assembly=Inanna"
-             xmlns:с="clr-namespace:Inanna.Converters;assembly=Inanna"
-             xmlns:ip="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
-             xmlns:fluent="clr-namespace:FluentIcons.Avalonia.Fluent;assembly=FluentIcons.Avalonia.Fluent"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Cai.Ui.FtpFilesView"
-             x:DataType="ui:FtpFilesViewModel">
-    <Grid RowDefinitions="Auto,Auto,*">
-        <StackPanel Classes="horizontal"
-                    IsEnabled="{Binding SelectedFiles.Count, Converter={x:Static с:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-            <Button Command="{Binding CopyCommand}"
-                    CommandParameter="{Binding SelectedFiles}"
-                    Content="{ip:SymbolIcon Copy}" />
-            <Button Command="{Binding DeleteCommand}"
-                    Content="{ip:SymbolIcon Delete}" />
-        </StackPanel>
+﻿<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:ui="clr-namespace:Cai.Ui"
+  xmlns:h="clr-namespace:Inanna.Helpers;assembly=Inanna"
+  xmlns:с="clr-namespace:Inanna.Converters;assembly=Inanna"
+  xmlns:ip="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
+  xmlns:fluent="clr-namespace:FluentIcons.Avalonia.Fluent;assembly=FluentIcons.Avalonia.Fluent"
+  mc:Ignorable="d"
+  d:DesignWidth="800"
+  d:DesignHeight="450"
+  x:Class="Cai.Ui.FtpFilesView"
+  x:DataType="ui:FtpFilesViewModel"
+>
+  <Grid RowDefinitions="Auto,Auto,*">
+    <StackPanel
+      Classes="horizontal"
+      IsEnabled="{Binding SelectedFiles.Count, Converter={x:Static с:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}"
+    >
+      <Button
+        Command="{Binding CopyCommand}"
+        CommandParameter="{Binding SelectedFiles}"
+        Content="{ip:SymbolIcon Copy}"
+      />
+      <Button Command="{Binding DeleteCommand}" Content="{ip:SymbolIcon Delete}" />
+    </StackPanel>
 
-        <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
-            <StackPanel Classes="horizontal align-left-center">
-                <TextBlock Text="ftp:/" />
-                <TextBlock Text="{Binding Directory.Item.Path}" />
-            </StackPanel>
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+      <StackPanel Classes="horizontal align-left-center">
+        <TextBlock Text="ftp:/" />
+        <TextBlock Text="{Binding Directory.Item.Path}" />
+      </StackPanel>
 
-            <Button Grid.Column="1" Command="{Binding SaveDirectoryCommand}" Content="{ip:SymbolIcon Star}" />
-        </Grid>
-
-
-        <ScrollViewer Grid.Row="2" Classes="vertical-scroll">
-            <ListBox ItemsSource="{Binding Files}" SelectionMode="Multiple" SelectedItems="{Binding SelectedFiles}">
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <Border x:Name="FileBorder" Classes="align-stretch" Background="Transparent"
-                                DoubleTapped="FileBorderOnDoubleTapped">
-                            <Border.ContextFlyout>
-                                <MenuFlyout>
-                                    <MenuItem Header="{DynamicResource Lang.CopyFullPath}"
-                                              CommandParameter="{Binding}"
-                                              Command="{Binding $parent[ui:FtpFilesView].ViewModel.CopyFullPathCommand}" />
-                                </MenuFlyout>
-                            </Border.ContextFlyout>
-
-                            <StackPanel Classes="horizontal">
-                                <fluent:SymbolIcon Symbol="{Binding Icon}" />
-                                <TextBlock Text="{Binding Name}" />
-                            </StackPanel>
-                        </Border>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
-        </ScrollViewer>
+      <Button
+        Grid.Column="1"
+        Command="{Binding SaveDirectoryCommand}"
+        Content="{ip:SymbolIcon Star}"
+      />
     </Grid>
+
+    <ScrollViewer Grid.Row="2" Classes="vertical-scroll">
+      <ListBox
+        ItemsSource="{Binding Files}"
+        SelectionMode="Multiple"
+        SelectedItems="{Binding SelectedFiles}"
+      >
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Border
+              x:Name="FileBorder"
+              Classes="align-stretch"
+              Background="Transparent"
+              DoubleTapped="FileBorderOnDoubleTapped"
+            >
+              <Border.ContextFlyout>
+                <MenuFlyout>
+                  <MenuItem
+                    Header="{DynamicResource Lang.CopyFullPath}"
+                    CommandParameter="{Binding}"
+                    Command="{Binding $parent[ui:FtpFilesView].ViewModel.CopyFullPathCommand}"
+                  />
+                </MenuFlyout>
+              </Border.ContextFlyout>
+
+              <StackPanel Classes="horizontal">
+                <fluent:SymbolIcon Symbol="{Binding Icon}" />
+                <TextBlock Text="{Binding Name}" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </ScrollViewer>
+  </Grid>
 </UserControl>
